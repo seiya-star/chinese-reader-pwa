@@ -1,0 +1,25 @@
+import type { DictionaryEntry } from './dictionary';
+export const builtInDictionary: DictionaryEntry[] = [
+{word:'虽然',pinyin:'suīrán',meaningJa:'〜ではあるが',partOfSpeech:'接続詞',hskLevel:4,source:'builtIn'},
+{word:'但是',pinyin:'dànshì',meaningJa:'しかし',partOfSpeech:'接続詞',hskLevel:3,source:'builtIn'},
+{word:'因为',pinyin:'yīnwèi',meaningJa:'〜だから',partOfSpeech:'接続詞',hskLevel:3,source:'builtIn'},
+{word:'所以',pinyin:'suǒyǐ',meaningJa:'だから、そのため',partOfSpeech:'接続詞',hskLevel:3,source:'builtIn'},
+{word:'如果',pinyin:'rúguǒ',meaningJa:'もし',partOfSpeech:'接続詞',hskLevel:4,source:'builtIn'},
+{word:'方法',pinyin:'fāngfǎ',meaningJa:'方法',partOfSpeech:'名詞',hskLevel:4,source:'builtIn'},
+{word:'简单',pinyin:'jiǎndān',meaningJa:'簡単な',partOfSpeech:'形容詞',hskLevel:3,source:'builtIn'},
+{word:'效果',pinyin:'xiàoguǒ',meaningJa:'効果',partOfSpeech:'名詞',hskLevel:4,source:'builtIn'},
+{word:'影响',pinyin:'yǐngxiǎng',meaningJa:'影響する、影響',partOfSpeech:'名詞/動詞',hskLevel:4,source:'builtIn'},
+{word:'产生',pinyin:'chǎnshēng',meaningJa:'発生する、生じる',partOfSpeech:'動詞',hskLevel:4,source:'builtIn'},
+{word:'学习',pinyin:'xuéxí',meaningJa:'学習する',partOfSpeech:'動詞',hskLevel:1,source:'builtIn'},
+{word:'中文',pinyin:'zhōngwén',meaningJa:'中国語',partOfSpeech:'名詞',hskLevel:2,source:'builtIn'},
+{word:'新闻',pinyin:'xīnwén',meaningJa:'ニュース',partOfSpeech:'名詞',hskLevel:3,source:'builtIn'},
+{word:'最近',pinyin:'zuìjìn',meaningJa:'最近',partOfSpeech:'副詞',hskLevel:3,source:'builtIn'},
+{word:'开始',pinyin:'kāishǐ',meaningJa:'始める',partOfSpeech:'動詞',hskLevel:3,source:'builtIn'},
+{word:'阅读',pinyin:'yuèdú',meaningJa:'読む、読解する',partOfSpeech:'動詞',hskLevel:4,source:'builtIn'},
+{word:'生活',pinyin:'shēnghuó',meaningJa:'生活',partOfSpeech:'名詞/動詞',hskLevel:3,source:'builtIn'},
+{word:'这件事',pinyin:'zhè jiàn shì',meaningJa:'この件',partOfSpeech:'名詞句',hskLevel:'outside',source:'builtIn'},
+{word:'很好',pinyin:'hěn hǎo',meaningJa:'とても良い',partOfSpeech:'形容詞句',hskLevel:1,source:'builtIn'},
+{word:'这个',pinyin:'zhège',meaningJa:'この',partOfSpeech:'代詞',hskLevel:1,source:'builtIn'},
+{word:'很',pinyin:'hěn',meaningJa:'とても',partOfSpeech:'副詞',hskLevel:1,source:'builtIn'},
+{word:'好',pinyin:'hǎo',meaningJa:'良い',partOfSpeech:'形容詞',hskLevel:1,source:'builtIn'}
+];

@@ -1,0 +1,13 @@
+import type { DictionarySource, HskLevel, PatternType, ReviewMode, MaxInputLength } from '../../types/domain';
+import type { AnalyzedSentence } from '../../db/schema';
+export type CardCandidateReason = 'hsk3to6' | 'hskOutside' | 'unknown' | 'userDictionary' | 'frequent' | 'syntaxRelated' | 'contentWord' | 'alreadyExists' | 'stopWord';
+export type CardCandidateStatus = 'autoSelected' | 'suggested' | 'ignored' | 'needsManualInput' | 'alreadyExists' | 'created';
+export type CardCandidate = { id:string; word:string; pinyin?:string; meaningJa?:string; partOfSpeech?:string; hskLevel:HskLevel; sourceSentence:string; sourceSentencePinyin?:string; sourceTextId?:string; sourceTitle?:string; occurrenceCount:number; dictionarySource:DictionarySource; status:CardCandidateStatus; reasons:CardCandidateReason[]; selected:boolean; createdCardId?:string; manualInput?:{ pinyin?:string; meaningJa?:string; partOfSpeech?:string; hskLevel?:HskLevel; memo?:string; }; };
+export type SyntaxCandidateStatus = 'detected' | 'confirmed' | 'dismissed' | 'edited';
+export type SyntaxCandidateConfidence = 'high' | 'medium' | 'low';
+export type SyntaxCandidate = { id:string; patternType:PatternType; patternNameJa:string; sentenceId:string; matchedText:string; explanationJa:string; confidence:SyntaxCandidateConfidence; status:SyntaxCandidateStatus; userNote?:string; editedExplanationJa?:string; };
+export type AutoCardSettings = { autoSelectHsk3To6:boolean; autoSelectHskOutside:boolean; autoSelectUnknown:boolean; autoSelectUserDictionaryWords:boolean; suggestFrequentWords:boolean; minOccurrenceForSuggestion:number; excludeStopWords:boolean; showAlreadyExistingCards:boolean; };
+export type AnalyzeTextResult = { originalText:string; textLength:number; sentences:AnalyzedSentence[]; cardCandidates:CardCandidate[]; syntaxCandidates:SyntaxCandidate[]; totalWords:number; uniqueWords:number; cardCreatedCount:number; };
+export type AnalyzeTextOptions = { sourceTextId?: string; sourceTitle?: string; };
+export type AnalyzeAndSaveInput = { text:string; title?:string; memo?:string; };
+export type ReviewSettings = { dailyReviewGoal:number | 'unlimited'; defaultReviewMode: ReviewMode | 'mixed'; maxInputLength?: MaxInputLength; };
