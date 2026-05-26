@@ -1,0 +1,4 @@
+import { useCallback, useEffect, useState } from 'react';
+import { getAllAnalysisHistories, getAnalysisHistoryById } from '../../../db/analysisHistories';
+import type { AnalysisHistory } from '../../../db/schema';
+export function useAnalysisHistory(id?:string){ const [history,setHistory]=useState<AnalysisHistory|null>(null); const [histories,setHistories]=useState<AnalysisHistory[]>([]); const [loading,setLoading]=useState(false); const [error,setError]=useState<string|null>(null); const loadOne=useCallback(async()=>{ if(!id) return; setLoading(true); try{ const h=await getAnalysisHistoryById(id); if(!h) setError('分析履歴が見つかりません。'); setHistory(h??null); }finally{ setLoading(false); } },[id]); const loadAll=useCallback(async()=>{ setLoading(true); try{ setHistories(await getAllAnalysisHistories()); }finally{ setLoading(false); } },[]); useEffect(()=>{ if(id) loadOne(); },[id,loadOne]); return {history,histories,loading,error,loadOne,loadAll,setHistory}; }

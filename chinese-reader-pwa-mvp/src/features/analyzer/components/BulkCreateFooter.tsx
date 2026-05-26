@@ -1,0 +1,2 @@
+import { Button } from '../../../components/ui/Button';
+export function BulkCreateFooter({selectedCount,needsInputCount,isSubmitting,onSubmit}:{selectedCount:number;needsInputCount:number;isSubmitting:boolean;onSubmit:()=>void}){ return <div className="bulk-footer"><span>選択中 {selectedCount}件 {needsInputCount>0&&`/ 未入力 ${needsInputCount}件`}</span><Button disabled={isSubmitting||selectedCount===0} onClick={onSubmit}>{isSubmitting?'追加中...':'選択済みを一括追加'}</Button></div>; }

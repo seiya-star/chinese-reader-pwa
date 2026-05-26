@@ -1,0 +1,6 @@
+import { getDB } from './index';
+import type { AppSettings } from './schema';
+import { nowIso } from '../types/common';
+export function createDefaultSettings():AppSettings{ const now=nowIso(); return { id:'appSettings', defaultShowPinyin:false, defaultShowWordBoundary:true, defaultShowHskLabel:true, speechEnabled:true, speechRate:0.9, speechPitch:1, dailyReviewGoal:10, defaultReviewMode:'mixed', maxInputLength:1000, preferUserDictionary:true, autoCardSettings:{autoSelectHsk3To6:true, autoSelectHskOutside:true, autoSelectUnknown:true, autoSelectUserDictionaryWords:true, suggestFrequentWords:true, minOccurrenceForSuggestion:2, excludeStopWords:true, showAlreadyExistingCards:true}, offlineEnabled:true, createdAt:now, updatedAt:now }; }
+export async function getSettings(){ const db=await getDB(); const s=await db.get('settings','appSettings'); if(s) return s; const d=createDefaultSettings(); await db.put('settings',d); return d; }
+export async function updateSettings(patch:Partial<Omit<AppSettings,'id'|'createdAt'>>){ const db=await getDB(); const cur=await getSettings(); const updated={...cur,...patch,id:'appSettings' as const,createdAt:cur.createdAt,updatedAt:nowIso()}; await db.put('settings',updated); return updated; }
